@@ -10,7 +10,7 @@ using System.Text;
 namespace Loop54.Tests.Http
 {
     [TestFixture]
-    public class RequestManager
+    public class RequestManagerTests
     {
         public ResourceHoster SetupHoster(string data, int statusCode)
         {

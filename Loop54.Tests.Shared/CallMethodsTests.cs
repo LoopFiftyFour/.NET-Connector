@@ -12,7 +12,7 @@ using NUnit.Framework;
 namespace Loop54.Tests
 {
     [TestFixture]
-    public class CallMethods
+    public class CallMethodsTests
     {
         private const string TestEndpointUrl = "https://helloworld.54proxy.com";
         private const string TestUserId = "testUser";

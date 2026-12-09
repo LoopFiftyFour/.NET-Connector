@@ -7,7 +7,7 @@ using System.Text;
 namespace Loop54.Tests
 {
     [TestFixture]
-    class Loop54SettingsCollection
+    class Loop54SettingsCollectionTests
     {
         [Test]
         public void Create()

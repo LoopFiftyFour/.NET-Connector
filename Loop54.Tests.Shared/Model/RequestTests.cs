@@ -10,7 +10,7 @@ using System.Linq;
 namespace Loop54.Tests.Model
 {
     [TestFixture]
-    public class Request
+    public class RequestTests
     {
         [Test]
         public void AddCustomData()

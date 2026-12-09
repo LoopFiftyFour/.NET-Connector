@@ -9,7 +9,7 @@ using System.Text;
 namespace Loop54.Tests.Serialization
 {
     [TestFixture]
-    class EntityAttributeJsonConverter
+    class EntityAttributeJsonConverterTests
     {
         [Test]
         public void DeserializeStringEntityAttribute()
