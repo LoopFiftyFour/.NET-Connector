@@ -51,6 +51,49 @@ namespace Loop54.Tests.Http
             Assert.AreEqual(0, response.CustomData.Count);
         }
 
+        // The expected values are spelled out on purpose: they are KPI vocabulary, so renaming
+        // an enum member must make this test fail instead of silently changing the header value.
+        [TestCase(UserDevice.Desktop, "desktop")]
+        [TestCase(UserDevice.Mobile, "mobile")]
+        [TestCase(UserDevice.Unknown, "unknown")]
+        public void UserDeviceHeaderIsSent(UserDevice userDevice, string expectedHeaderValue)
+        {
+            var hoster = SetupHoster("{\"CustomData\": {}}", 200);
+
+            Loop54.Http.RequestManager manager = new Loop54.Http.RequestManager(new Loop54Settings("http://localhost:" + hoster.Port)
+            {
+                RequireHttps = false
+            });
+
+            UserMetaData metaData = new UserMetaData("User.Name")
+            {
+                UserDevice = userDevice
+            };
+            manager.CallEngineAsync<Request, Response>("whatever", new Request(), metaData).Wait();
+
+            hoster.Stop();
+
+            Assert.AreEqual(expectedHeaderValue, hoster.CalledHeaders[Headers.UserDevice]);
+        }
+
+        [Test]
+        public void UserDeviceHeaderIsOmittedWhenNotSet()
+        {
+            var hoster = SetupHoster("{\"CustomData\": {}}", 200);
+
+            Loop54.Http.RequestManager manager = new Loop54.Http.RequestManager(new Loop54Settings("http://localhost:" + hoster.Port)
+            {
+                RequireHttps = false
+            });
+
+            UserMetaData metaData = new UserMetaData("User.Name");
+            manager.CallEngineAsync<Request, Response>("whatever", new Request(), metaData).Wait();
+
+            hoster.Stop();
+
+            Assert.IsFalse(hoster.CalledHeaders.ContainsKey(Headers.UserDevice));
+        }
+
         [Test]
         public void StatusCodeError()
         {
