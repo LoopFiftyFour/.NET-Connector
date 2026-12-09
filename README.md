@@ -87,6 +87,19 @@ All other request types also have their own types to use:
     var getEntitiesRequest = new GetEntitiesRequest();
     var getEntitiesByAttributeRequest = new GetEntitiesByAttributeRequest(attributeName, attributeValue);
 
+#### User-Device tracking for KPIs
+
+If you already know which device the shopper is using, you can pass it to the engine via the `UserMetaData`:
+
+    UserMetaData metaData = new UserMetaData();
+    metaData.UserDevice = UserDevice.Mobile;
+    // ... more metaData setup
+    SearchResponse response = await _loop54Client.SearchAsync(request.Wrap(metaData));
+
+The possible values are `Desktop`, `Mobile` and `Unknown`. Use `Unknown` __ONLY__ when you have device detection in place,
+but it can't tell the device with confidence. If you have no device detection, or aren't sure, leave it unset: the engine
+then infers the device from the User-Agent, if one is available.
+
 ### But wait! I'm not using ASP.NET Core or ASP.NET!
 There is still hope for you. If not using the above mentioned frameworks you can implement some of the functionality yourself and use the client just as well. You will need to implement the `IRemoteClientInfoProvider` interface and the `IRemoteClientInfo` interface and after doing that you can create a new instance of `ILoop54Client` like this:
 
