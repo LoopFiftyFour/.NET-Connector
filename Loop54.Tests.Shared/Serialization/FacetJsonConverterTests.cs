@@ -1,11 +1,8 @@
 using Loop54.Model;
-using Loop54.Model.Request.Parameters.Facets;
 using Loop54.Model.Response;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Loop54.Tests.Serialization
 {

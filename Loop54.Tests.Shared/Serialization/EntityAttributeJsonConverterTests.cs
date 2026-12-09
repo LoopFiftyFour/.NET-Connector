@@ -2,9 +2,7 @@ using Loop54.Model;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using System;
-using System.Linq;
 using System.Collections.Generic;
-using System.Text;
 
 namespace Loop54.Tests.Serialization
 {
