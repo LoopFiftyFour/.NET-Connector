@@ -9,7 +9,7 @@ using System.Text;
 namespace Loop54.Tests.Model
 {
     [TestFixture]
-    public class Response
+    public class ResponseTests
     {
         private const string ResponseJsonWithCustomData = "{ \"customData\": { \"stringData\": \"Hjalmar Söderberg\", \"doubleData\": 13.37, " +
             "\"enumData\": \"wednesday\", " +

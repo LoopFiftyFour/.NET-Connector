@@ -18,6 +18,7 @@ namespace Loop54.Tests
         private HttpListener _listener;
         private bool _isRunning;
         private Thread _thread;
+        private readonly ManualResetEventSlim _started = new ManualResetEventSlim(false);
 
         public string CalledPath { get; set; }
         public string CalledMethod { get; set; }
@@ -43,6 +44,10 @@ namespace Loop54.Tests
             _isRunning = true;
             _thread = new Thread(SetupListener);
             _thread.Start();
+
+            // Wait for the listener to accept connections, so the test's request can't arrive before it.
+            if (!_started.Wait(TimeSpan.FromSeconds(5)))
+                throw new ApplicationException($"The listener on port {Port} did not start within 5 seconds.");
         }
 
         public void Stop()
@@ -70,6 +75,7 @@ namespace Loop54.Tests
                 try
                 {
                     _listener.Start();
+                    _started.Set();
                 }
                 catch (Exception ex)
                 {

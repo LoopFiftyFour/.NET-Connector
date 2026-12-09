@@ -50,6 +50,11 @@ namespace Loop54.User
         /// </summary>
         public string Referer { get; set; }
 
+        /// <summary>
+        /// Device of the end-user. If not set, it can be inferred from the user-agent.
+        /// </summary>
+        public UserDevice? UserDevice { get; set; }
+
         internal void SetFromClientInfo(IRemoteClientInfo clientInfo)
         {
             if (string.IsNullOrEmpty(UserId))
