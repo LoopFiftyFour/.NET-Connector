@@ -1,12 +1,10 @@
 using NUnit.Framework;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Loop54.Tests.User
 {
     [TestFixture]
-    class UserMetaData
+    class UserMetaDataTests
     {
         [Test]
         public void SetSetFromClientInfo()

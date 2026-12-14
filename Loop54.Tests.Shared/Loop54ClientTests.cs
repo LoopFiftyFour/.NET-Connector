@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace Loop54.Tests
 {
     [TestFixture]
-    public class Loop54Client
+    public class Loop54ClientTests
     {
         public class TestRequestManager : IRequestManager
         {

@@ -9,17 +9,17 @@
     <Import_RootNamespace>Loop54.Tests</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(MSBuildThisFileDirectory)CallMethods.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Http\RequestManager.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Loop54Client.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Loop54ClientProvider.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Loop54SettingsCollection.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Model\Request.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Model\Response.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)CallMethodsTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Http\RequestManagerTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Loop54ClientTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Loop54ClientProviderTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Loop54SettingsCollectionTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Model\RequestTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Model\ResponseTests.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Properties\AssemblyInfo.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ResourceHoster.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Serialization\FacetJsonConverter.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Serialization\EntityAttributeJsonConverter.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)User\UserMetaData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Serialization\FacetJsonConverterTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Serialization\EntityAttributeJsonConverterTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)User\UserMetaDataTests.cs" />
   </ItemGroup>
 </Project>

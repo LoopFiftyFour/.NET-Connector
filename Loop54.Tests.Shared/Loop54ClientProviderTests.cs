@@ -1,12 +1,10 @@
 using NUnit.Framework;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Loop54.Tests
 {
     [TestFixture]
-    class Loop54ClientProvider
+    class Loop54ClientProviderTests
     {
         [Test]
         public void CreateSingleSetting()

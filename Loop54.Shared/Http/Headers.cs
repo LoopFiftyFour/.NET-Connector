@@ -10,5 +10,6 @@ namespace Loop54.Http
         public const string IpAddress = "user-ip";
         public const string UserAgent = "user-useragent";
         public const string Referer = "user-referer";
+        public const string UserDevice = "user-device";
     }
 }

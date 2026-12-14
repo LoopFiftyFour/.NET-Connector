@@ -132,6 +132,7 @@ namespace Loop54.Http
             AddHeaderIfNotNull(headers, Headers.IpAddress, userMetaData.IpAddress);
             AddHeaderIfNotNull(headers, Headers.UserAgent, userMetaData.UserAgent);
             AddHeaderIfNotNull(headers, Headers.Referer, userMetaData.Referer);
+            AddHeaderIfNotNull(headers, Headers.UserDevice, userMetaData.UserDevice?.ToString().ToLowerInvariant());
         }
         
         private static void AddHeaderIfNotNull(HttpContentHeaders headers, string headerName, string headerValue)
