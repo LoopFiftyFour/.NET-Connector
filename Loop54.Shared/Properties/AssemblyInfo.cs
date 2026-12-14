@@ -44,7 +44,7 @@ namespace Loop54.Properties
     internal static class PackageSemanticVersion
     {
         public const string Major = "6";
-        public const string Minor = "5";
+        public const string Minor = "6";
         public const string Patch = "0";
 
         public const string Full = Major + "." + Minor + "." + Patch;
