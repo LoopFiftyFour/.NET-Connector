@@ -6,18 +6,18 @@ namespace Loop54.User
     public enum UserDevice
     {
         /// <summary>
+        /// The device can't be detected with confidence.
+        /// </summary>
+        Unknown = 0,
+        
+        /// <summary>
         /// Shopper uses a desktop device.
         /// </summary>
-        Desktop,
+        Desktop = 1,
 
         /// <summary>
         /// Shopper uses a mobile device.
         /// </summary>
-        Mobile,
-
-        /// <summary>
-        /// The device can't be detected with confidence.
-        /// </summary>
-        Unknown
+        Mobile = 2
     }
 }
